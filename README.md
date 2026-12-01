@@ -2,6 +2,9 @@
 
 Framework de tests de failles dans le contexte du module "Projet Cybersécurité".
 
+## Branche
+Cette branche a pour objectif de corriger les injections SQL dans le projet
+
 ## Mise en garde
 
 > [!Caution]

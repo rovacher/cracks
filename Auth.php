@@ -65,4 +65,10 @@ class Auth {
         $q = 'update users set pwd="'.md5($newPwd).'" where id="'.$id.'" and pwd="'.$code.'"';
         $db->query($q);
     }
+
+    public static function isPwdValid($pwd): bool {
+        return mb_strlen($pwd) >= 12
+            && preg_match('/\d/', $pwd) === 1
+            && preg_match('/[^\p{L}\p{N}]/u', $pwd) === 1;
+    }
 }

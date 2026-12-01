@@ -2,6 +2,9 @@
 
 Framework de tests de failles dans le contexte du module "Projet Cybersécurité".
 
+## Branche
+Cette branche a pour objectif de supprimer la porte dérobée d'authentification via le cookie `authbypass` dans le projet.
+
 ## Mise en garde
 
 > [!Caution]

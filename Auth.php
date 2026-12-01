@@ -24,18 +24,13 @@ class Auth {
     
     public function tryLog($login, $pwd): bool {
         global $db;
-        $q = 'select * from users where login="'.$login.'" and pwd="'.md5($pwd).'"';
-        $found = null;
-        $ls = $db->query($q, PDO::FETCH_ASSOC);
-        if(!empty($ls)) {
-            foreach($ls as $l) { $found = $l; }
-        }
-        if($found) {
+        $q = 'select id, pwd from users where login="'.$login.'"';
+        $found = $db->query($q)->fetch(PDO::FETCH_ASSOC);
+        $logged = $found && password_verify($pwd, $found['pwd']);
+        if($logged) {
             $this->log($found['id']);
-            return true;
-        } else {
-            return false;
         }
+        return $logged;
     }
     
     public function log($id) {

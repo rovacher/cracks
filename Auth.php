@@ -18,7 +18,7 @@ class Auth {
     
     public function subscribe($login, $pwd) {
         global $db;
-        $q = 'insert into users values(null, "'.addslashes($login).'", "'.md5($pwd).'", 0)';
+        $q = 'insert into users values(null, "'.addslashes($login).'", "'.password_hash($pwd, PASSWORD_DEFAULT).'", 0)';
         $db->query($q);
     }
     

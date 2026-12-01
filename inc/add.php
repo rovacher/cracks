@@ -1,8 +1,13 @@
 <?php
     if(!empty($_REQUEST['val'])) {
-        $q = 'insert into cracks (content, owner, datesend) '
-                . ' values("'.nl2br($_REQUEST['content']).'", "'.$_REQUEST['owner'].'", '.time().')';
-        $db->query($q);
+        $stmt = $db->prepare(
+            'INSERT INTO cracks (content, owner, datesend) VALUES (:content, :owner, :datesend)'
+        );
+        $stmt->execute([
+            ':content'  => nl2br($_REQUEST['content'] ?? ''),
+            ':owner'    => $_REQUEST['owner'] ?? '',
+            ':datesend' => time(),
+        ]);
         // rediriger vers le nouveau crack
         header('Location:index.php?inc=search&cid='.$db->lastInsertId());
         exit;

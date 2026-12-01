@@ -18,24 +18,19 @@ class Auth {
     
     public function subscribe($login, $pwd) {
         global $db;
-        $q = 'insert into users values(null, "'.addslashes($login).'", "'.md5($pwd).'", 0)';
+        $q = 'insert into users values(null, "'.addslashes($login).'", "'.password_hash($pwd, PASSWORD_DEFAULT).'", 0)';
         $db->query($q);
     }
     
     public function tryLog($login, $pwd): bool {
         global $db;
-        $q = 'select * from users where login="'.$login.'" and pwd="'.md5($pwd).'"';
-        $found = null;
-        $ls = $db->query($q, PDO::FETCH_ASSOC);
-        if(!empty($ls)) {
-            foreach($ls as $l) { $found = $l; }
-        }
-        if($found) {
+        $q = 'select id, pwd from users where login="'.$login.'"';
+        $found = $db->query($q)->fetch(PDO::FETCH_ASSOC);
+        $logged = $found && password_verify($pwd, $found['pwd']);
+        if($logged) {
             $this->log($found['id']);
-            return true;
-        } else {
-            return false;
         }
+        return $logged;
     }
     
     public function log($id) {
@@ -62,7 +57,7 @@ class Auth {
     
     public function resetPwd($id, $code, $newPwd) {
         global $db;
-        $q = 'update users set pwd="'.md5($newPwd).'" where id="'.$id.'" and pwd="'.$code.'"';
+        $q = 'update users set pwd="'.password_hash($newPwd, PASSWORD_DEFAULT).'" where id="'.$id.'" and pwd="'.$code.'"';
         $db->query($q);
     }
 }

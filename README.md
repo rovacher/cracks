@@ -2,6 +2,8 @@
 
 Framework de tests de failles dans le contexte du module "Projet Cybersécurité".
 
+## Branche
+Cette branche a pour objectif de corriger la prise de contrôle de compte via le mécanisme de réinitialisation de mot de passe dans le projet.
 ## Mise en garde
 
 > [!Caution]

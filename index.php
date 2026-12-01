@@ -46,8 +46,10 @@
         </header>
         <main>
             <?php
-                if(!empty($_REQUEST['inc'])) {
-                    include './inc/'.$_REQUEST['inc'].'.php';
+                $pages = ['add', 'last', 'login', 'logoff', 'rst', 'search', 'sub'];
+
+                if (!empty($_REQUEST['inc']) && in_array($_REQUEST['inc'], $pages, true)) {
+                    include './inc/' . $_REQUEST['inc'] . '.php';
                 } else {
                     include './inc/last.php';
                 }

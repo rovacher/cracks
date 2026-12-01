@@ -16,7 +16,8 @@ $db = new PDO($dbConfig['dsn'], null, null, [
 
 function displayCrack($crack) {
     $voteable = !empty($_SESSION['userid']);
-    echo '<div class="crack voteable" data-cid="'.$crack['id'].'">';
+    $cid = intval($crack['id']);
+    echo '<div class="crack voteable" data-cid="'.$cid.'">';
     if($voteable) {
         echo '<div class="votebar">'
                 . '<span class="dovote" data-val="1">👍</span>'
@@ -26,10 +27,11 @@ function displayCrack($crack) {
     }
     echo '<p>'.Markdown::_($crack['content']).'</p>';
     if(!empty($crack['login'])) {
-        echo '<footer>Envoyé par '.$crack['login'].' le '.date('Y-m-d H:i', intval($crack['datesend'])).'</footer>';
+        echo '<footer>Envoyé par '.htmlspecialchars($crack['login']).' le '.date('Y-m-d H:i', intval($crack['datesend'])).'</footer>';
     }
     echo '</div>';
     if($voteable) {
-        echo '<script type="text/javascript">loadVoteBar('.$crack['id'].', '.$_SESSION['userid'].');</script>';
+        $uid = intval($_SESSION['userid']);
+        echo '<script type="text/javascript">loadVoteBar('.$cid.', '.$uid.');</script>';
     }
 }

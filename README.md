@@ -2,6 +2,10 @@
 
 Framework de tests de failles dans le contexte du module "Projet Cybersécurité".
 
+## Branche
+
+Cette branche a pour objectif de corriger les failles de Cross-Site Scripting (XSS) liées à l'affichage non échappé du contenu et des données utilisateur dans le projet.
+
 ## Mise en garde
 
 > [!Caution]

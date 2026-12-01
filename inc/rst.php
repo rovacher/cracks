@@ -12,14 +12,21 @@
                    onpaste="return false;" />
         </p>
         <input type="hidden" name="inc" value="rst" />
-        <input type="hidden" name="id" value="<?php echo $_REQUEST['id']; ?>" />
-        <input type="hidden" name="code" value="<?php echo $_REQUEST['code']; ?>" />
+        <input type="hidden" name="id" value="<?php echo htmlspecialchars($_REQUEST['id'] ?? ''); ?>" />
+        <input type="hidden" name="code" value="<?php echo htmlspecialchars($_REQUEST['code'] ?? ''); ?>" />
         <input type="submit" name="change" value="Valider le changement de mot de passe !" />
     </div>
 </form>
 <?php
 if(!empty($_REQUEST['change']) && !empty($_REQUEST['id']) && !empty($_REQUEST['code'])) {
-    if($_REQUEST['pwd1'] == $_REQUEST['pwd2']) {
-        Auth::getInstance()->resetPwd($_REQUEST['id'], $_REQUEST['code'], $_REQUEST['pwd1']);
+    if($_REQUEST['pwd1'] === $_REQUEST['pwd2']) {
+        $ok = Auth::getInstance()->resetPwd($_REQUEST['id'], $_REQUEST['code'], $_REQUEST['pwd1']);
+        if($ok) {
+            echo '<p>Mot de passe changé avec succès !</p>';
+        } else {
+            echo '<p>Lien invalide ou expiré. Demandez un nouveau lien de réinitialisation.</p>';
+        }
+    } else {
+        echo '<p>Les deux mots de passe ne correspondent pas.</p>';
     }
 }

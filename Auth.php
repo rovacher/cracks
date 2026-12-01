@@ -54,15 +54,61 @@ class Auth {
         return session_id();
     }
     
-    public function getCodeFromLogin($login) {
+    public function isAdmin() {
         global $db;
-        $q = 'select id, pwd from users where login="'.$login.'"';
-        return $db->query($q)->fetch(PDO::FETCH_ASSOC);
+        if (empty($_SESSION['userid'])) {
+            return false;
+        }
+        $stmt = $db->prepare('SELECT isadmin FROM users WHERE id = :id');
+        $stmt->execute([':id' => $_SESSION['userid']]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return !empty($row['isadmin']);
     }
-    
-    public function resetPwd($id, $code, $newPwd) {
+
+    public function generateResetToken($login) {
         global $db;
-        $q = 'update users set pwd="'.md5($newPwd).'" where id="'.$id.'" and pwd="'.$code.'"';
-        $db->query($q);
+        $token = bin2hex(random_bytes(32));
+        $expires = time() + 3600; // valable 1h
+
+        $stmt = $db->prepare(
+            'UPDATE users SET reset_token = :token, reset_expires = :expires WHERE login = :login'
+        );
+        $stmt->execute([
+            ':token'   => $token,
+            ':expires' => $expires,
+            ':login'   => $login,
+        ]);
+
+        $stmt2 = $db->prepare('SELECT id, reset_token FROM users WHERE login = :login');
+        $stmt2->execute([':login' => $login]);
+        return $stmt2->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function resetPwd($id, $token, $newPwd) {
+        global $db;
+
+        $now = time();
+        $stmt = $db->prepare(
+            'SELECT id FROM users WHERE id = :id AND reset_token = :token AND reset_expires > :now'
+        );
+        $stmt->execute([
+            ':id'    => $id,
+            ':token' => $token,
+            ':now'   => $now,
+        ]);
+        $found = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$found) {
+            return false; 
+        }
+
+        $stmt2 = $db->prepare(
+            'UPDATE users SET pwd = :pwd, reset_token = NULL, reset_expires = NULL WHERE id = :id'
+        );
+        $stmt2->execute([
+            ':pwd' => md5($newPwd),
+            ':id'  => $id,
+        ]);
+        return true;
     }
 }

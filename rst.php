@@ -1,9 +1,9 @@
 <?php
-$systemMdp = 'pwd1234';
 
 require_once 'config.php';
 
-if($systemMdp != $_REQUEST['mdp']) {
+if(!Auth::getInstance()->isLogged() || !Auth::getInstance()->isAdmin()) {
+    http_response_code(403);
     echo 'Accès interdit !';
     exit;
 }
@@ -20,15 +20,14 @@ if($systemMdp != $_REQUEST['mdp']) {
         <form method="post">
             <p>
                 <input type="text" name="login" placeholder="login" />
-                <input type="hidden" name="mdp" value="<?php echo $systemMdp; ?>" />
                 <input type="submit" name="valid" value="Obtenir le lien" />
             </p>
         </form>
         <p>Envoyer ce code à l'utilisateur qui a oublié son mdp</p>
         <?php if(!empty($_REQUEST['valid'])) {
-            $found = Auth::getInstance()->getCodeFromLogin($_REQUEST['login']);
+            $found = Auth::getInstance()->generateResetToken($_REQUEST['login']);
             ?>
-        <kbd><?php echo $_SERVER['HTTP_HOST'].'/?inc=rst&amp;id='.$found['id'].'&amp;code='.$found['pwd']; ?></kbd>
+        <kbd><?php echo htmlspecialchars($_SERVER['HTTP_HOST'].'/?inc=rst&id='.$found['id'].'&code='.$found['reset_token']); ?></kbd>
         <?php } ?>
     </body>
 </html>

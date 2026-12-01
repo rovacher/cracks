@@ -2,6 +2,8 @@
 
 Framework de tests de failles dans le contexte du module "Projet Cybersécurité".
 
+## Branche
+Cette branche a pour objectif de corriger la prise de contrôle de compte via le mécanisme de réinitialisation de mot de passe dans le projet.
 ## Mise en garde
 
 > [!Caution]
@@ -20,6 +22,31 @@ ou voter sur les cracks.
 
 Des personnes non-inscrites ne peuvent que visualiser les cracks,
 s'inscrire ou se connecter.
+
+## Installation
+
+1. Créer la base à partir du schéma de référence :
+   ```bash
+   sqlite3 database/cracks.db < init.sql
+   ```
+    ou 
+    ```powershell
+    Get-Content init.sql -Raw | sqlite3 database/cracks.db
+    ```
+2. Si vous repartez d'une base existante (pas recréée depuis `init.sql`),
+   appliquer les migrations dans l'ordre :
+   ```bash
+   for f in migrations/*.sql; do sqlite3 database/cracks.db < "$f"; done
+   ```
+   ou 
+   ```powershell
+    Get-ChildItem migrations/*.sql | Sort-Object Name | ForEach-Object { Get-Content $_.FullName -Raw | sqlite3 database/cracks.db }
+    ```
+
+3. Lancer l'application :
+   ```bash
+   php -S localhost:8000
+   ```
 
 ## Partie 1 : audit
 

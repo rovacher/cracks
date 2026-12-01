@@ -5,14 +5,18 @@
     function countVotes(int $cid, int $uid) {
         global $db;
         $returns = ['votes' => 0, 'voted' => 0,];
-        $q = 'select sum(v.val) as tot, case when u.id is not null then 1 else 0 end as voted '
-                . ' from votes v '
-                . ' left join cracks c on c.id=v.crack '
-                . " left join users u on u.id=v.voter and u.id=$uid "
-                . " where c.id=$cid "
-                . " group by c.id";
-        $ls = $db->query($q, PDO::FETCH_ASSOC);
-        if(!empty($ls) && ($rw = $ls->fetch(PDO::FETCH_ASSOC))) {
+        $q = 'SELECT SUM(v.val) AS tot, CASE WHEN u.id IS NOT NULL THEN 1 ELSE 0 END AS voted '
+                . 'FROM votes v '
+                . 'LEFT JOIN cracks c ON c.id = v.crack '
+                . 'LEFT JOIN users u ON u.id = v.voter AND u.id = :uid '
+                . 'WHERE c.id = :cid '
+                . 'GROUP BY c.id';
+        $stmt = $db->prepare($q);
+        $stmt->execute([
+            ':uid' => $uid,
+            ':cid' => $cid,
+        ]);
+        if ($rw = $stmt->fetch(PDO::FETCH_ASSOC)){
             $returns['votes'] = $rw['tot'];
             $returns['voted'] = $rw['voted'];
         }

@@ -8,7 +8,7 @@
         }
     }
 ?>
-?><form method="post">
+<form method="post">
     <div>
         <h2>Inscription</h2>
         <p>

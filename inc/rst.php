@@ -18,6 +18,7 @@
     </div>
 </form>
 <?php
+if(!empty($_REQUEST['change']) && !empty($_REQUEST['id']) && !empty($_REQUEST['code'])) {
     if($_REQUEST['pwd1'] == $_REQUEST['pwd2']) {
         if(Auth::isPwdValid($_REQUEST['pwd1'])) {
             Auth::getInstance()->resetPwd($_REQUEST['id'], $_REQUEST['code'], $_REQUEST['pwd1']);
@@ -25,3 +26,4 @@
             echo '<p>Mot de passe invalide : 12 caractères minimum, avec au moins un chiffre et un caractère spécial.</p>';
         }
     }
+}

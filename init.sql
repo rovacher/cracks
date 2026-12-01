@@ -3,7 +3,9 @@ create table users(
 id integer not null primary key autoincrement,
 login varchar(200) not null unique,
 pwd varchar(200) not null,
-isadmin boolean not null default 0
+isadmin boolean not null default 0,
+reset_token varchar(255) default null,
+reset_expires integer default null
 );
 
 create table cracks(

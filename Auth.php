@@ -57,7 +57,7 @@ class Auth {
     
     public function resetPwd($id, $code, $newPwd) {
         global $db;
-        $q = 'update users set pwd="'.md5($newPwd).'" where id="'.$id.'" and pwd="'.$code.'"';
+        $q = 'update users set pwd="'.password_hash($newPwd, PASSWORD_DEFAULT).'" where id="'.$id.'" and pwd="'.$code.'"';
         $db->query($q);
     }
 }

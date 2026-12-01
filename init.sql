@@ -20,4 +20,4 @@ val integer not null
 );
 
 insert into users (login, pwd, isadmin)
-values('admin', '21232f297a57a5a743894a0e4a801fc3', 1);
+values('admin', '$2y$10$G/1RyWBFffVP7YP7hfKQM.O75c.MrZpvJFQNRKM7GPZYGOJoERj72', 1);
